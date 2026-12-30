@@ -1,85 +1,32 @@
-# AI Agent Firewall — frontend
+# React + TypeScript + Vite
 
-## 1. Install the two extra packages this UI needs
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-```bash
-npm install react-router-dom lucide-react
+Currently, two official plugins are available:
+
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+
+## React Compiler
+
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the Oxlint configuration
+
+If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+
+```json
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "options": {
+    "typeAware": true
+  },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
+}
 ```
 
-## 2. Drop in the files
-
-Copy everything inside this zip's `src/` folder into your Vite project's
-`src/` folder, **overwriting** the default `App.jsx`, `main.jsx`, and
-`index.css` that `npm create vite@latest` generated.
-
-Final structure:
-
-```
-your-vite-project/
-├── index.html
-├── package.json
-├── vite.config.js
-└── src/
-    ├── main.jsx
-    ├── App.jsx
-    ├── index.css
-    ├── components/
-    │   ├── layout/
-    │   │   ├── Sidebar.jsx
-    │   │   ├── Sidebar.css
-    │   │   ├── AppShell.jsx
-    │   │   └── AppShell.css
-    │   └── common/
-    │       ├── CodeEditor.jsx
-    │       ├── CodeEditor.css
-    │       ├── CodeBlock.jsx
-    │       ├── CodeBlock.css
-    │       ├── StatusPill.jsx
-    │       ├── StatusPill.css
-    │       ├── SectionCard.jsx
-    │       └── SectionCard.css
-    └── pages/
-        ├── Home/
-        │   ├── Home.jsx
-        │   └── Home.css
-        ├── Execute/
-        │   ├── Execute.jsx
-        │   ├── Execute.css
-        │   └── executeService.js
-        ├── ExecutionResult/
-        │   ├── ExecutionResult.jsx
-        │   └── ExecutionResult.css
-        ├── History/
-        │   ├── History.jsx
-        │   └── History.css
-        ├── Policies/
-        │   └── Policies.jsx
-        └── Settings/
-            └── Settings.jsx
-```
-
-## 3. Update `index.html`
-
-Change the `<title>` tag to:
-
-```html
-<title>AI Agent Firewall</title>
-```
-
-## 4. Run it
-
-```bash
-npm run dev
-```
-
-## Where the backend plugs in
-
-Everything currently talking to "the backend" is mocked in one file:
-
-- `src/pages/Execute/executeService.js` — `runExecution()` and
-  `getExecutionById()`. Replace their bodies with real `fetch()` calls to
-  your API; keep the same return shape (or update `ExecutionResult.jsx`
-  alongside it) and the rest of the UI keeps working unchanged.
-
-Every other backend seam is marked with a `// TODO(backend)` comment:
-`Sidebar.jsx` (current user), `History.jsx`, `Policies.jsx`, `Settings.jsx`.
+See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
