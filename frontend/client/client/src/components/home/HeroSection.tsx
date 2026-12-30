@@ -78,7 +78,7 @@ export const HeroSection: React.FC = () => {
               </span>
 
               {/* 2. Interactive Terminal Install Line */}
-              <div className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-full bg-[#F8F8F7] border border-black/10 hover:border-black/25 transition shadow-xs font-mono text-xs">
+              <div className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-full bg-[#F8F8F7] border border-black/10 hover:border-black/25 transition shadow-xs font-mono text-xs min-w-0 flex-1 max-w-full">
                 <div className="flex items-center gap-2 min-w-0">
                   <Terminal className="size-4 text-[#FF6700] shrink-0" />
                   <span className="text-[#0A0A0A] font-semibold truncate select-all">

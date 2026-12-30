@@ -137,7 +137,7 @@ export const Footer: React.FC = () => {
                   className="hover:text-[#FF6700] transition inline-flex items-center gap-1 font-bold text-[#FF6700]"
                 >
                   <span>github.com/deveshmishra11291/ai-agent-firewall</span>
-                  <ArrowUpRight className="size-3" />
+                  <ArrowUpRight className="size-3 shrink-0" />
                 </a>
               </li>
               <li>
