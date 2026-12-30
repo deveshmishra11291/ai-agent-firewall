@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { motion, useScroll, useTransform, useSpring, MotionValue } from 'framer-motion';
 import { TiltCard } from '../animations/TiltCard';
 import { ScrambleText } from '../animations/ScrambleText';
@@ -58,20 +58,7 @@ interface AnimatedCardProps {
   scrollY: MotionValue<number>;
 }
 
-const AnimatedCard: React.FC<AnimatedCardProps> = ({ card, index, scrollY }) => {
-  // Staggered physics profile for fluid sequential ripple across the 4 cards
-  const springConfigs = [
-    { stiffness: 95, damping: 24 },
-    { stiffness: 85, damping: 22 },
-    { stiffness: 80, damping: 21 },
-    { stiffness: 72, damping: 19 },
-  ];
-
-  const smoothScrollY = useSpring(scrollY, {
-    ...springConfigs[index % springConfigs.length],
-    restDelta: 0.001,
-  });
-
+const AnimatedCard: React.FC<AnimatedCardProps> = ({ card, index, scrollY: smoothScrollY }) => {
   // 3D Spatial Trajectory:
   // At scrollY = 0: Cards form a dramatic 3D perspective command cockpit arch
   // At scrollY = 220: Cards smoothly unfold, straighten, and lock into flat alignment
@@ -146,6 +133,11 @@ const AnimatedCard: React.FC<AnimatedCardProps> = ({ card, index, scrollY }) => 
 
 export const HeroScrollCards: React.FC = () => {
   const { scrollY } = useScroll();
+  const smoothScrollY = useSpring(scrollY, {
+    stiffness: 90,
+    damping: 24,
+    restDelta: 0.01,
+  });
 
   return (
     <div className="pt-6 relative">
@@ -155,7 +147,7 @@ export const HeroScrollCards: React.FC = () => {
             key={card.id}
             card={card}
             index={idx}
-            scrollY={scrollY}
+            scrollY={smoothScrollY}
           />
         ))}
       </div>
